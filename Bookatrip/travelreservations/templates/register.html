@@ -1,0 +1,150 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Floating Django Messages -->
+{% if messages %}
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'warning' }} alert-dismissible fade show shadow-lg border-0 rounded-3 d-flex align-items-center" role="alert">
+        <i class="fas fa-info-circle me-2"></i>
+        <div>{{ message }}</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<section class="py-5 bg-light bg-opacity-50 d-flex align-items-center min-vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+
+                <div class="card border-0 rounded-4 shadow-lg overflow-hidden">
+                    <div class="row g-0">
+
+                        <!-- Left Decorative Travel Panel (Hidden on mobile) -->
+                        <div class="col-lg-5 d-none d-lg-flex flex-column justify-content-between p-5 bg-primary text-white">
+                            <div>
+                                <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-semibold mb-3">
+                                    <i class="fas fa-plane-departure me-1"></i> Start Your Journey
+                                </span>
+                                <h2 class="fw-bold display-6 mb-3">Explore The World With Us.</h2>
+                                <p class="text-white-50 small lh-lg">
+                                    Create an account to unlock curated tour packages, instant bookings, and personalized travel itineraries.
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-top border-white border-opacity-25">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="bg-white bg-opacity-25 rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <small class="text-white-50">Fast, secure &amp; hassle-free trip management.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Form Panel -->
+                        <div class="col-lg-7 p-4 p-md-5 bg-white">
+                            <div class="mb-4">
+                                <h3 class="fw-bold text-dark mb-1">Customer Registration</h3>
+                                <p class="text-muted small mb-0">Fill in your details below to create your traveler profile.</p>
+                            </div>
+
+                            <form action="{% url 'register' %}" method="post">
+                                {% csrf_token %}
+
+                                <div class="row g-3">
+                                    <!-- Full Name -->
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label small fw-semibold text-dark">Full Name</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 text-secondary rounded-start-3">
+                                                <i class="far fa-user"></i>
+                                            </span>
+                                            <input id="name" name="name" type="text" class="form-control bg-light border-start-0 rounded-end-3 py-2" placeholder="John Doe" required />
+                                        </div>
+                                    </div>
+
+                                    <!-- Username -->
+                                    <div class="col-md-6">
+                                        <label for="username" class="form-label small fw-semibold text-dark">Username</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 text-secondary rounded-start-3">
+                                                <i class="fas fa-at"></i>
+                                            </span>
+                                            <input id="username" name="username" type="text" class="form-control bg-light border-start-0 rounded-end-3 py-2" placeholder="johndoe" required />
+                                        </div>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label small fw-semibold text-dark">Email Address</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 text-secondary rounded-start-3">
+                                                <i class="far fa-envelope"></i>
+                                            </span>
+                                            <input id="email" name="email" type="email" class="form-control bg-light border-start-0 rounded-end-3 py-2" placeholder="john@example.com" required />
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone -->
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label small fw-semibold text-dark">Phone Number</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 text-secondary rounded-start-3">
+                                                <i class="fas fa-phone-alt"></i>
+                                            </span>
+                                            <input id="phone" name="phonenumber" type="tel" class="form-control bg-light border-start-0 rounded-end-3 py-2" placeholder="+91 98765 43210" required />
+                                        </div>
+                                    </div>
+
+                                    <!-- Address -->
+                                    <div class="col-12">
+                                        <label for="address" class="form-label small fw-semibold text-dark">Address</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 text-secondary rounded-start-3">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                            </span>
+                                            <input id="address" name="address" type="text" class="form-control bg-light border-start-0 rounded-end-3 py-2" placeholder="123 Street, City, Country" required />
+                                        </div>
+                                    </div>
+
+                                    <!-- Password -->
+                                    <div class="col-12">
+                                        <label for="password" class="form-label small fw-semibold text-dark">Password</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 text-secondary rounded-start-3">
+                                                <i class="fas fa-lock"></i>
+                                            </span>
+                                            <input id="password" name="password" type="password" class="form-control bg-light border-start-0 rounded-end-3 py-2" placeholder="Create a strong password" required />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="d-grid mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg rounded-pill py-2 shadow-sm fw-semibold">
+                                        Create Account <i class="fas fa-arrow-right ms-2 small"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Login Redirect -->
+                                <p class="text-center text-muted small mt-4 mb-0">
+                                    Already have an account?
+                                    <a href="{% url 'login' %}" class="text-primary fw-semibold text-decoration-none">Login here</a>
+                                </p>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

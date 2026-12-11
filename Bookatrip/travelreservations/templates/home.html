@@ -1,0 +1,231 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block content %}
+
+
+
+
+<!-- Header Start -->
+<div class="container-fluid p-0 mb-5">
+
+    <div class="header-section d-flex align-items-center">
+
+        <div class="header-overlay"></div>
+
+        <div class="container position-relative">
+            <div class="row">
+                <div class="col-lg-7 col-md-9">
+
+                    <h1 class="display-3 text-white fw-bold mb-4">
+                        Your Journey Begins With Us.
+                        <i class="fas fa-map-marked-alt"></i>
+                    </h1>
+
+                    <p class="text-white fs-5 mb-4">
+                        Create beautiful memories with your loved ones.
+                        Enjoy amazing experiences, explore new places
+                        and make every moment special.
+                    </p>
+
+                    <a href="{% url 'about' %}" class="btn btn-primary py-3 px-5">
+                        Read More
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<!-- Header End -->
+
+
+
+
+
+
+<!-- Destinations Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+
+        <div class="row g-5 mb-5 align-items-end wow fadeInUp" data-wow-delay="0.1s">
+
+            <div class="col-lg-6">
+                <p><span class="text-primary me-2">#</span>Our Destinations</p>
+
+                <h1 class="display-5 mb-0">
+                    Explore Our <span class="text-primary">Popular</span> Tour Destinations
+                </h1>
+            </div>
+
+            
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="row g-4">
+
+                    <div class="col-12">
+                        <a class="animal-item" href="{% static 'user/img/animal-md-1.jpg' %}" data-lightbox="animal">
+                            <div class="position-relative">
+                                <img class="img-fluid" src="{% static 'user/img/animal-md-1.jpg' %}" alt="Travel Destination">
+                                <div class="animal-text p-4">
+                                    <p class="text-white small text-uppercase mb-0">Explore</p>
+                                    <h5 class="text-white mb-0">Beautiful Destinations</h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-12">
+                        <a class="animal-item" href="{% static 'user/img/animal-lg-1.jpg' %}" data-lightbox="animal">
+                            <div class="position-relative">
+                                <img class="img-fluid" src="{% static 'user/img/animal-lg-1.jpg' %}" alt="Travel Destination">
+                                <div class="animal-text p-4">
+                                    <p class="text-white small text-uppercase mb-0">Adventure</p>
+                                    <h5 class="text-white mb-0">Amazing Places</h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="row g-4">
+
+                    <div class="col-12">
+                        <a class="animal-item" href="{% static 'user/img/animal-lg-2.jpg' %}" data-lightbox="animal">
+                            <div class="position-relative">
+                                <img class="img-fluid" src="{% static 'user/img/animal-lg-2.jpg' %}" alt="Travel Destination">
+                                <div class="animal-text p-4">
+                                    <p class="text-white small text-uppercase mb-0">Discover</p>
+                                    <h5 class="text-white mb-0">Nature Escapes</h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-12">
+                        <a class="animal-item" href="{% static 'user/img/animal-md-2.jpg' %}" data-lightbox="animal">
+                            <div class="position-relative">
+                                <img class="img-fluid" src="{% static 'user/img/animal-md-2.jpg' %}" alt="Travel Destination">
+                                <div class="animal-text p-4">
+                                    <p class="text-white small text-uppercase mb-0">Experience</p>
+                                    <h5 class="text-white mb-0">Scenic Getaways</h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="row g-4">
+
+                    <div class="col-12">
+                        <a class="animal-item" href="{% static 'user/img/animal-md-3.jpg' %}" data-lightbox="animal">
+                            <div class="position-relative">
+                                <img class="img-fluid" src="{% static 'user/img/animal-md-3.jpg' %}" alt="Travel Destination">
+                                <div class="animal-text p-4">
+                                    <p class="text-white small text-uppercase mb-0">Relax</p>
+                                    <h5 class="text-white mb-0">Peaceful Retreats</h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-12">
+                        <a class="animal-item" href="{% static 'user/img/animal-lg-3.jpg' %}" data-lightbox="animal">
+                            <div class="position-relative">
+                                <img class="img-fluid" src="{% static 'user/img/animal-lg-3.jpg' %}" alt="Travel Destination">
+                                <div class="animal-text p-4">
+                                    <p class="text-white small text-uppercase mb-0">Journey</p>
+                                    <h5 class="text-white mb-0">Unforgettable Trips</h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Destinations End -->
+
+
+
+<!-- Testimonial Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+
+        <h1 class="display-5 text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            What Our Travelers Say!
+        </h1>
+
+        <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
+
+            <div class="testimonial-item text-center">
+                <img class="img-fluid rounded-circle border border-2 p-2 mx-auto mb-4"
+                    src="{% static 'user/img/testimonial-1.jpg' %}"
+                    style="width: 100px; height: 100px;">
+
+                <div class="testimonial-text rounded text-center p-4">
+                    <p>
+                        An amazing travel experience! The booking process was
+                        simple and convenient. We had a wonderful trip and
+                        created beautiful memories.
+                    </p>
+                    <h5 class="mb-1">Rahul Kumar</h5>
+                    <span class="fst-italic">Traveler</span>
+                </div>
+            </div>
+
+            <div class="testimonial-item text-center">
+                <img class="img-fluid rounded-circle border border-2 p-2 mx-auto mb-4"
+                    src="{% static 'user/img/testimonial-2.jpg' %}"
+                    style="width: 100px; height: 100px;">
+
+                <div class="testimonial-text rounded text-center p-4">
+                    <p>
+                        I loved exploring new destinations through this
+                        platform. Everything was well organized, and the
+                        entire journey was truly memorable.
+                    </p>
+                    <h5 class="mb-1">Anjali Menon</h5>
+                    <span class="fst-italic">Traveler</span>
+                </div>
+            </div>
+
+            <div class="testimonial-item text-center">
+                <img class="img-fluid rounded-circle border border-2 p-2 mx-auto mb-4"
+                    src="{% static 'user/img/testimonial-3.jpg' %}"
+                    style="width: 100px; height: 100px;">
+
+                <div class="testimonial-text rounded text-center p-4">
+                    <p>
+                        A great platform for planning trips! Easy booking,
+                        beautiful destinations and an unforgettable
+                        experience. Looking forward to travelling again.
+                    </p>
+                    <h5 class="mb-1">Arun Raj</h5>
+                    <span class="fst-italic">Traveler</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->
+
+
+
+{% endblock content %}

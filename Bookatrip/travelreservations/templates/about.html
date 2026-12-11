@@ -1,0 +1,360 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- =========================================================
+     CATEGORY 1: AGENCY OVERVIEW & INTERACTIVE STORY
+========================================================= -->
+<section class="py-5 bg-light bg-opacity-50">
+    <div class="container py-lg-4">
+        <div class="row g-5 align-items-center">
+
+            <!-- Left Column: Layered Visuals & Floating Stats -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="position-relative pb-5 pe-md-4">
+
+                    <!-- Decorative Offset Backdrop -->
+                    <div class="d-none d-md-block position-absolute top-0 start-0 w-75 h-75 rounded-4 bg-primary bg-opacity-10 mt-4"></div>
+
+                    <!-- Main Image Card -->
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden position-relative">
+                        <img class="img-fluid w-100 object-fit-cover"
+                             style="min-height: 440px; max-height: 520px;"
+                             src="{% static 'user/img/about.jpg' %}"
+                             alt="Travel Destination">
+                        <!-- Subtle Top-Left Live Tag -->
+                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-dark bg-opacity-75 text-white rounded-pill px-3 py-2 fw-medium">
+                                <i class="fas fa-star text-warning me-1"></i> Trusted Travel Partner
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Bottom-Right Experience Card -->
+                    <div class="card border-0 shadow-lg rounded-4 position-absolute bottom-0 end-0 me-2 me-md-0" style="max-width: 280px;">
+                        <div class="card-body d-flex align-items-center gap-3 p-3 p-md-4">
+                            <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
+                                <i class="fas fa-globe-americas fs-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold text-dark mb-0">50+</h4>
+                                <small class="text-muted fw-medium d-block">Dream Destinations</small>
+                                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill mt-1">Verified Tours</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Bottom-Left Mini Metric -->
+                    <div class="card border-0 shadow rounded-4 position-absolute bottom-0 start-0 ms-2 mb-2 d-none d-sm-block">
+                        <div class="card-body py-2 px-3 d-flex align-items-center gap-2">
+                            <i class="fas fa-headset text-primary fs-5"></i>
+                            <div>
+                                <div class="fw-bold text-dark small lh-1">24/7 Support</div>
+                                <small class="text-muted" style="font-size: 0.72rem;">Dedicated Trip Concierge</small>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Column: Narrative + Interactive Bootstrap Tabs -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+
+                <!-- Eyebrow Pill -->
+                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary fw-bold text-uppercase px-3 py-2 mb-3">
+                    <i class="fas fa-compass me-1"></i> About Our Travel Agency
+                </span>
+
+                <!-- Heading -->
+                <h1 class="display-5 fw-bold text-dark lh-sm mb-3">
+                    Discover The World <br class="d-none d-md-inline">
+                    With <span class="text-primary">Us!</span>
+                </h1>
+
+                <p class="text-muted fs-6 lh-lg mb-4">
+                    Explore amazing destinations and experience unforgettable journeys with our tour booking platform. We make travel planning effortless by bringing curated tour packages, transparent pricing, and breathtaking destinations together in one place.
+                </p>
+
+                <!-- Interactive Category Switcher (Bootstrap Nav Pills) -->
+                <ul class="nav nav-pills bg-white p-1 rounded-pill shadow-sm d-inline-flex mb-4 border" id="aboutTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active rounded-pill px-4 py-2 fw-semibold small" id="platform-tab" data-bs-toggle="pill" data-bs-target="#platform-pane" type="button" role="tab">
+                            <i class="fas fa-layer-group me-1"></i> Our Platform
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill px-4 py-2 fw-semibold small" id="promise-tab" data-bs-toggle="pill" data-bs-target="#promise-pane" type="button" role="tab">
+                            <i class="fas fa-award me-1"></i> Traveler Promise
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content mb-4" id="aboutTabContent">
+
+                    <!-- Tab 1: Platform Features -->
+                    <div class="tab-pane fade show active" id="platform-pane" role="tabpanel">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="card border-0 shadow-sm rounded-3 h-100">
+                                    <div class="card-body d-flex align-items-start gap-3 p-3">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                            <i class="fas fa-map-marked-alt"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold text-dark mb-1">Curated Destinations</h6>
+                                            <small class="text-muted">Handpicked scenic spots worldwide.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="card border-0 shadow-sm rounded-3 h-100">
+                                    <div class="card-body d-flex align-items-start gap-3 p-3">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                            <i class="fas fa-calendar-check"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold text-dark mb-1">Seamless Booking</h6>
+                                            <small class="text-muted">Fast, hassle-free tour reservations.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Traveler Promise -->
+                    <div class="tab-pane fade" id="promise-pane" role="tabpanel">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="card border-0 shadow-sm rounded-3 h-100">
+                                    <div class="card-body d-flex align-items-start gap-3 p-3">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                            <i class="fas fa-tags"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold text-dark mb-1">Best Value Packages</h6>
+                                            <small class="text-muted">Transparent pricing with no hidden fees.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="card border-0 shadow-sm rounded-3 h-100">
+                                    <div class="card-body d-flex align-items-start gap-3 p-3">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold text-dark mb-1">Flexible Rescheduling</h6>
+                                            <small class="text-muted">Easy date modifications &amp; clear policies.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    
+                    <a href="{% url 'register' %}" class="btn btn-outline-dark btn-lg rounded-pill px-4 py-2 fw-semibold">
+                        Create Free Account
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     CATEGORY 2: TWO SIGNATURE TRAVEL CATEGORIES
+========================================================= -->
+<section class="py-5 bg-white border-top">
+    <div class="container py-lg-4">
+
+        <!-- Section Header -->
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-7">
+                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary fw-bold text-uppercase px-3 py-2 mb-2">
+                    Two Ways To Travel
+                </span>
+                <h2 class="display-6 fw-bold text-dark mb-3">Our Core Travel Categories</h2>
+                <p class="text-muted mb-0">
+                    Whether you dream of international skylines or serene local getaways, we organize every journey into two specialized experiences.
+                </p>
+            </div>
+        </div>
+
+        <!-- Two Complex Category Cards -->
+        <div class="row g-4 mb-5">
+
+            <!-- Category Card 1: Global & Luxury Escapes -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="card border-0 shadow-lg rounded-4 h-100 overflow-hidden bg-light bg-opacity-50">
+                    <div class="card-header bg-dark text-white p-4 border-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-primary rounded-pill mb-2">Category 01</span>
+                            <h4 class="fw-bold mb-0">International &amp; Luxury Escapes</h4>
+                        </div>
+                        <div class="bg-white bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                            <i class="fas fa-plane-departure fs-4 text-primary"></i>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <p class="text-muted mb-4">
+                                Iconic global landmarks, city skyline tours, and multi-day international itineraries crafted for stress-free exploration across borders.
+                            </p>
+
+                            <!-- Sub-feature Pills -->
+                            <div class="row g-2 mb-4">
+                                <div class="col-6">
+                                    <div class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary"></i>
+                                        <small class="fw-semibold text-dark">Visa &amp; Flight Guidance</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary"></i>
+                                        <small class="fw-semibold text-dark">4 &amp; 5-Star Stays</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary"></i>
+                                        <small class="fw-semibold text-dark">Guided City Excursions</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary"></i>
+                                        <small class="fw-semibold text-dark">Airport Transfers</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block">Popular Destinations</small>
+                                <span class="fw-bold text-dark small">Dubai • Singapore • Europe • Maldives</span>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Card 2: Regional & Adventure Getaways -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="card border-0 shadow-lg rounded-4 h-100 overflow-hidden bg-light bg-opacity-50">
+                    <div class="card-header bg-primary text-white p-4 border-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-white text-primary rounded-pill mb-2">Category 02</span>
+                            <h4 class="fw-bold mb-0">Domestic &amp; Adventure Tours</h4>
+                        </div>
+                        <div class="bg-white bg-opacity-25 rounded-circle d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                            <i class="fas fa-mountain fs-4 text-white"></i>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <p class="text-muted mb-4">
+                                Weekend hill-station retreats, backwater cruises, heritage trails, and group expeditions designed for nature lovers and families.
+                            </p>
+
+                            <!-- Sub-feature Pills -->
+                            <div class="row g-2 mb-4">
+                                <div class="col-6">
+                                    <div class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary"></i>
+                                        <small class="fw-semibold text-dark">Custom Group Sizes</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary"></i>
+                                        <small class="fw-semibold text-dark">Local Expert Guides</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary"></i>
+                                        <small class="fw-semibold text-dark">All-Inclusive Meals</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-white p-2 px-3 rounded-3 border d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary"></i>
+                                        <small class="fw-semibold text-dark">Instant Confirmation</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block">Popular Destinations</small>
+                                <span class="fw-bold text-dark small">Munnar • Manali • Goa • Jaipur</span>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom 3-Step Journey Strip -->
+        <div class="card border-0 shadow-sm rounded-4 bg-dark text-white p-4 p-md-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-4">
+                    <span class="text-primary fw-bold small text-uppercase">How It Works</span>
+                    <h4 class="fw-bold mb-1">Book Your Next Trip in 3 Simple Steps</h4>
+                    <p class="text-white-50 small mb-0">From browsing packages to packing your bags.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 bg-white bg-opacity-10 h-100">
+                                <span class="badge bg-primary rounded-pill mb-2">Step 01</span>
+                                <h6 class="fw-bold mb-1">Choose Category</h6>
+                                <small class="text-white-50">Compare international or domestic packages.</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 bg-white bg-opacity-10 h-100">
+                                <span class="badge bg-primary rounded-pill mb-2">Step 02</span>
+                                <h6 class="fw-bold mb-1">Customize Dates</h6>
+                                <small class="text-white-50">Select traveler count and preferred schedule.</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 bg-white bg-opacity-10 h-100">
+                                <span class="badge bg-primary rounded-pill mb-2">Step 03</span>
+                                <h6 class="fw-bold mb-1">Instant Booking</h6>
+                                <small class="text-white-50">Confirm online and manage trips in your dashboard.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- About End -->
+
+{% endblock content %}
