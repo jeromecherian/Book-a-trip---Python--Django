@@ -50,8 +50,20 @@ def login(request):
 
 
 def user_home(request):
-    return render(request, "user/home.html")
+    customer = Customer.objects.filter(id=request.session.get("Customer_id")).first()
+    if not customer:
+        return redirect('login')
+    return render(request, "user/home.html", {'customer': customer})
 
 def user_logout(request):
     request.session.flush()
     return redirect('login')
+
+def profile(request):
+    customer = Customer.objects.filter(id=request.session.get("Customer_id")).first()
+    if not customer:
+        return redirect('login')
+    return render(request, "user/profile.html", {'customer': customer})    
+   
+
+  
