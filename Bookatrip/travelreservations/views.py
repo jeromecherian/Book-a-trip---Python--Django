@@ -26,26 +26,38 @@ def register(request):
         return redirect("home")
     return render(request, 'register.html')
 
+from django.contrib.auth.models import User
+from django.contrib import messages
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate
+
 def login(request):
     if request.method == "POST":
-      username = request.POST.get('username')
-      password = request.POST.get('password')
-       
-      try:
-          BT = Customer.objects.filter(username=username, password=password).first()
 
-          if BT is None:
-                raise Customer.DoesNotExist
-          
-          request.session['Customer_id'] = BT.id
+        username = request.POST.get('username')
+        password = request.POST.get('password')
 
-          return redirect('user_home')
+        # Check Superuser Login
+        admin = authenticate(username=username, password=password)
 
-      except Customer.DoesNotExist:
-         messages.warning(request,'Invalid username or password')
-         return redirect('login')
+        if admin is not None and admin.is_superuser:
+           
+            return redirect('admin_home')
 
-    return render(request,'login.html')
+        # Check Customer Login
+        BT = Customer.objects.filter(
+            username=username,
+            password=password
+        ).first()
+
+        if BT is not None:
+            request.session['Customer_id'] = BT.id
+            return redirect('user_home')
+
+        messages.warning(request, 'Invalid username or password')
+        return redirect('login')
+
+    return render(request, 'login.html')
 
 
 
@@ -64,6 +76,9 @@ def profile(request):
     if not customer:
         return redirect('login')
     return render(request, "user/profile.html", {'customer': customer})    
+
+def admin_home(request):
+    return render(request,'admin_panel/home.html')
    
 
   

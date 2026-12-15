@@ -1,0 +1,430 @@
+{% extends 'admin_panel/index.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Add these two CDN links in your base template <head> if not already included -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<div class="container-fluid py-4 px-4 bg-light min-vh-100">
+  
+  <!-- Top Compact Navigation Bar (Replaces Duplicate Sidebar) -->
+  <div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+      
+      <!-- Important Page Links -->
+      <ul class="nav nav-pills gap-1" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active fw-semibold text-dark bg-warning-subtle border border-warning-subtle rounded-3 px-3" data-bs-toggle="pill" data-bs-target="#tab-overview" type="button">
+            <i class="bi bi-grid me-1"></i> Overview
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold text-secondary rounded-3 px-3" data-bs-toggle="pill" data-bs-target="#tab-tours" type="button">
+            <i class="bi bi-compass me-1"></i> Tour Packages <span class="badge text-bg-dark ms-1">6</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold text-secondary rounded-3 px-3" data-bs-toggle="pill" data-bs-target="#tab-bookings" type="button">
+            <i class="bi bi-calendar-check me-1"></i> Bookings <span class="badge text-bg-warning ms-1">3</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold text-secondary rounded-3 px-3" data-bs-toggle="pill" data-bs-target="#tab-destinations" type="button">
+            <i class="bi bi-geo-alt me-1"></i> Destinations
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold text-secondary rounded-3 px-3" data-bs-toggle="pill" data-bs-target="#tab-guides" type="button">
+            <i class="bi bi-people me-1"></i> Guides
+          </button>
+        </li>
+      </ul>
+
+      <!-- Primary Action Button -->
+      <button class="btn btn-success fw-semibold rounded-3 px-3" data-bs-toggle="modal" data-bs-target="#addTourModal">
+        <i class="bi bi-plus-lg me-1"></i> New Tour
+      </button>
+    </div>
+  </div>
+
+  <!-- Tab Content Area -->
+  <div class="tab-content">
+    
+    <!-- 1. OVERVIEW TAB -->
+    <div class="tab-pane fade show active" id="tab-overview">
+      <!-- KPI Row -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+              <div class="text-muted small fw-semibold text-uppercase">Active Tours</div>
+              <div class="d-flex align-items-baseline gap-2 mt-2">
+                <h3 class="fw-bold mb-0">5</h3>
+                <span class="badge bg-success-subtle text-success">+2 this month</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+              <div class="text-muted small fw-semibold text-uppercase">Total Bookings</div>
+              <div class="d-flex align-items-baseline gap-2 mt-2">
+                <h3 class="fw-bold mb-0">142</h3>
+                <span class="badge bg-success-subtle text-success">+14.2%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+              <div class="text-muted small fw-semibold text-uppercase">Revenue</div>
+              <div class="d-flex align-items-baseline gap-2 mt-2">
+                <h3 class="fw-bold mb-0">$48,950</h3>
+                <span class="badge bg-success-subtle text-success">+8.4%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+              <div class="text-muted small fw-semibold text-uppercase">Pending Approvals</div>
+              <div class="d-flex align-items-baseline gap-2 mt-2">
+                <h3 class="fw-bold mb-0">3</h3>
+                <span class="badge bg-warning-subtle text-warning-emphasis">Needs review</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Bookings Summary -->
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center rounded-top-4">
+          <h6 class="fw-bold mb-0">Recent Reservations</h6>
+          <span class="text-muted small">Latest 3 entries</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light small text-uppercase text-muted">
+              <tr>
+                <th class="ps-4">Booking ID</th>
+                <th>Guest</th>
+                <th>Tour Package</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th class="text-end pe-4">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ps-4 fw-semibold">#BK-8841</td>
+                <td>Elena Rostova</td>
+                <td>Kyoto Cultural Temples</td>
+                <td>Dec 22, 2026</td>
+                <td><span class="badge bg-warning-subtle text-warning-emphasis">Pending</span></td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-success">Approve</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="ps-4 fw-semibold">#BK-8840</td>
+                <td>Marcus Vance</td>
+                <td>Alleppey Backwater Escape</td>
+                <td>Dec 19, 2026</td>
+                <td><span class="badge bg-success-subtle text-success">Confirmed</span></td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-outline-secondary">View</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="ps-4 fw-semibold">#BK-8839</td>
+                <td>Priya Nair</td>
+                <td>Iceland Northern Lights</td>
+                <td>Jan 05, 2027</td>
+                <td><span class="badge bg-warning-subtle text-warning-emphasis">Pending</span></td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-success">Approve</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TOUR PACKAGES TAB -->
+    <div class="tab-pane fade" id="tab-tours">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white border-bottom py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2 rounded-top-4">
+          <h6 class="fw-bold mb-0">Manage Tour Catalog</h6>
+          <input type="text" id="tourSearch" onkeyup="filterTable('tourSearch', 'toursTable')" class="form-control form-control-sm w-auto" placeholder="Search tour or destination...">
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0" id="toursTable">
+            <thead class="table-light small text-uppercase text-muted">
+              <tr>
+                <th class="ps-4">Tour Package</th>
+                <th>Destination</th>
+                <th>Duration</th>
+                <th>Price</th>
+                <th>Seats</th>
+                <th>Status</th>
+                <th class="text-end pe-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ps-4">
+                  <div class="fw-semibold">Alleppey Backwater Houseboat Escape</div>
+                  <div class="small text-muted">TR-101 • Guide: Arjun Menon</div>
+                </td>
+                <td>Kerala, India</td>
+                <td>3 Days / 2 Nights</td>
+                <td class="fw-bold">$420</td>
+                <td>16 / 20</td>
+                <td><span class="badge bg-success-subtle text-success">Active</span></td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td class="ps-4">
+                  <div class="fw-semibold">Kyoto Cultural Temples & Bamboo Grove</div>
+                  <div class="small text-muted">TR-102 • Guide: Kenji Sato</div>
+                </td>
+                <td>Kyoto, Japan</td>
+                <td>5 Days / 4 Nights</td>
+                <td class="fw-bold">$1,180</td>
+                <td>14 / 16</td>
+                <td><span class="badge bg-success-subtle text-success">Active</span></td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td class="ps-4">
+                  <div class="fw-semibold">Wayanad Rainforest Canopy Retreat</div>
+                  <div class="small text-muted">TR-106 • Guide: Arjun Menon</div>
+                </td>
+                <td>Wayanad, India</td>
+                <td>3 Days / 2 Nights</td>
+                <td class="fw-bold">$340</td>
+                <td>0 / 15</td>
+                <td><span class="badge bg-secondary-subtle text-secondary">Draft</span></td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. BOOKINGS TAB -->
+    <div class="tab-pane fade" id="tab-bookings">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white border-bottom py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2 rounded-top-4">
+          <h6 class="fw-bold mb-0">All Customer Bookings</h6>
+          <input type="text" id="bookingSearch" onkeyup="filterTable('bookingSearch', 'bookingsTable')" class="form-control form-control-sm w-auto" placeholder="Search guest or ID...">
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0" id="bookingsTable">
+            <thead class="table-light small text-uppercase text-muted">
+              <tr>
+                <th class="ps-4">ID</th>
+                <th>Guest</th>
+                <th>Tour & Date</th>
+                <th>Guests</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th class="text-end pe-4">Manage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ps-4 fw-semibold">#BK-8841</td>
+                <td>
+                  <div class="fw-semibold">Elena Rostova</div>
+                  <div class="small text-muted">elena.r@example.com</div>
+                </td>
+                <td>
+                  <div>Kyoto Cultural Temples</div>
+                  <div class="small text-muted">Dec 22, 2026</div>
+                </td>
+                <td>2 Pax</td>
+                <td class="fw-bold">$2,360</td>
+                <td><span class="badge bg-warning-subtle text-warning-emphasis">Pending</span></td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-success">Confirm</button>
+                  <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="ps-4 fw-semibold">#BK-8840</td>
+                <td>
+                  <div class="fw-semibold">Marcus Vance</div>
+                  <div class="small text-muted">mvance@example.com</div>
+                </td>
+                <td>
+                  <div>Alleppey Backwater Escape</div>
+                  <div class="small text-muted">Dec 19, 2026</div>
+                </td>
+                <td>4 Pax</td>
+                <td class="fw-bold">$1,680</td>
+                <td><span class="badge bg-success-subtle text-success">Confirmed</span></td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-outline-secondary">Details</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. DESTINATIONS TAB -->
+    <div class="tab-pane fade" id="tab-destinations">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0">Kerala Backwaters</h6>
+                <span class="badge bg-success-subtle text-success">2 Active Tours</span>
+              </div>
+              <p class="text-muted small mb-0">Alleppey & Wayanad hubs • Rating: 4.9/5</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0">Kyoto Heritage</h6>
+                <span class="badge bg-success-subtle text-success">1 Active Tour</span>
+              </div>
+              <p class="text-muted small mb-0">Japan cultural circuit • Rating: 4.9/5</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0">Reykjavik & South Coast</h6>
+                <span class="badge bg-success-subtle text-success">1 Active Tour</span>
+              </div>
+              <p class="text-muted small mb-0">Iceland winter peak • Rating: 4.9/5</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. GUIDES TAB -->
+    <div class="tab-pane fade" id="tab-guides">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="fw-bold mb-1">Arjun Menon</h6>
+                <div class="small text-muted">Senior Backwater & Eco Guide • English, Malayalam, Hindi</div>
+              </div>
+              <span class="badge bg-primary-subtle text-primary">On Tour</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="fw-bold mb-1">Kenji Sato</h6>
+                <div class="small text-muted">Cultural Heritage Specialist • Japanese, English</div>
+              </div>
+              <span class="badge bg-success-subtle text-success">Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Add New Tour Modal -->
+<div class="modal fade" id="addTourModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow rounded-4">
+      <div class="modal-header border-bottom">
+        <h6 class="modal-title fw-bold">Create New Tour Package</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form method="post" action="">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Tour Title</label>
+            <input type="text" name="title" class="form-control" placeholder="e.g., Munnar Misty Hills" required>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Destination</label>
+              <input type="text" name="destination" class="form-control" placeholder="Kerala, India" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Duration</label>
+              <input type="text" name="duration" class="form-control" placeholder="3 Days / 2 Nights" required>
+            </div>
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Price ($)</label>
+              <input type="number" name="price" class="form-control" placeholder="450" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Max Seats</label>
+              <input type="number" name="capacity" class="form-control" placeholder="20" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success fw-semibold">Save Tour</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS + Lightweight Tab & Search Helpers -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Highlight active pill cleanly
+  document.querySelectorAll('#adminTabs button').forEach(btn => {
+    btn.addEventListener('shown.bs.tab', e => {
+      document.querySelectorAll('#adminTabs button').forEach(b => {
+        b.classList.remove('text-dark', 'bg-warning-subtle', 'border', 'border-warning-subtle');
+        b.classList.add('text-secondary');
+      });
+      e.target.classList.remove('text-secondary');
+      e.target.classList.add('text-dark', 'bg-warning-subtle', 'border', 'border-warning-subtle');
+    });
+  });
+
+  // Simple table row filter
+  function filterTable(inputId, tableId) {
+    const filter = document.getElementById(inputId).value.toLowerCase();
+    document.querySelectorAll(`#${tableId} tbody tr`).forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
+    });
+  }
+</script>>
+{% endblock content %}
