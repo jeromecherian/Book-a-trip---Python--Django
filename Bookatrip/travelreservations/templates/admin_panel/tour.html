@@ -1,0 +1,38 @@
+{% extends 'admin_panel/index.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Add Tour</h1>
+
+<form method="post" action="{% url 'register_a' %}">
+  {% csrf_token %}
+
+  <label for="id_category">Category:</label><br>
+  <select id="id_category" name="category" required>
+    <option value="">Select Category</option>
+    {% for cat in categories %}
+      <option value="{{ cat.id }}">{{ cat.name }}</option>
+    {% endfor %}
+  </select><br><br>
+
+  <label for="id_name">Name:</label><br>
+  <input type="text" id="id_name" name="name" maxlength="200" required><br><br>
+
+  <label for="id_description">Description:</label><br>
+  <textarea id="id_description" name="description" rows="3" required></textarea><br><br>
+
+  <label for="id_place">Place:</label><br>
+  <input type="text" id="id_place" name="place" maxlength="200" required><br><br>
+
+  <label for="id_date">Date:</label><br>
+  <input type="date" id="id_date" name="date" required><br><br>
+
+  <label for="id_price">Price:</label><br>
+  <input type="number" id="id_price" name="price" step="0.01" min="0" required><br><br>
+
+  <label for="id_available_seats">Available seats:</label><br>
+  <input type="number" id="id_available_seats" name="available_seats" min="0" value="0" required><br><br>
+
+  <button type="submit">Save</button>
+</form>
+{% endblock content %}

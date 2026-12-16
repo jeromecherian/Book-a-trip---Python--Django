@@ -79,6 +79,32 @@ def profile(request):
 
 def admin_home(request):
     return render(request,'admin_panel/home.html')
-   
+
+def categorytour(request):
+    return render(request,'admin_panel/category_tour.html')
+
+
+def register(request):
+    if request.method=="POST":
+        obj = TourCategory()
+        obj.name =request.POST["name"]
+        obj.description=request.POST["description"]
+        obj.save()
+        return redirect("categorytour")
+
+def tour(request):
+    return render(request,'admin_panel/tour.html')
+
+def register_a(request):
+    if request.method=="POST":
+        obj = Tour()
+        obj.name=request.POST["name"]
+        obj.description=request.POST["description"]
+        obj.place=request.POST["place"]
+        obj.date=request.POST["date"]
+        obj.price =request.POST["price"]
+        obj.available_seats=request.POST["available_seats"]
+        obj.save()
+        return redirect("tour")
 
   

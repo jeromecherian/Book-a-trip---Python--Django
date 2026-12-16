@@ -29,4 +29,8 @@ urlpatterns = [
     path('user_logout/',views.user_logout,name='user_logout'),
     path('profile/',views.profile,name='profile'),
     path('admin_home/',views.admin_home,name='admin_home'),
+    path('categorytour/',views.categorytour,name='categorytour'),
+    path('register/',views.register,name='register'),
+    path('register_a/',views.register_a,name='register_a'),
+    path('tour/',views.tour,name='tour'),
 ]

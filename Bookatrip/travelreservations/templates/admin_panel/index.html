@@ -45,7 +45,7 @@
         <div class="sidebar-menu-title">Menu</div>
         <ul class="sidebar-menu-list">
           <li class="sidebar-menu-item">
-            <a href="index.html" class="sidebar-menu-link active" id="menu-overview" title="Overview">
+            <a href="{% url 'admin_home' %}" class="sidebar-menu-link active" id="menu-overview" title="">
               <i class="bi bi-grid-fill"></i>
               <span>Dashboard</span>
             </a>
@@ -58,9 +58,9 @@
         <div class="sidebar-menu-title">Components</div>
         <ul class="sidebar-menu-list">
           <li class="sidebar-menu-item">
-            <a href="tables-basic.html" class="sidebar-menu-link" id="menu-basictables" title="Basic Tables">
+            <a href="{% url 'categorytour' %}" class="sidebar-menu-link" id="category_tour" title="category_tour">
               <i class="bi bi-table"></i>
-              <span>Basic Tables</span>
+              <span>Category Tour</span>
             </a>
           </li>
           <li class="sidebar-menu-item">
@@ -117,6 +117,7 @@
   <!-- ==========================================
          START: Main Content Area
          ========================================== -->
+  
   <div class="main-wrapper">
 
      {% block content %}
@@ -127,6 +128,7 @@
          ========================================== -->
 
   <!-- Local Third-Party Libraries Script dependencies -->
+  
   <script src="{% static 'admin/assets/libs/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
   <script src="{% static 'admin/assets/libs/apexcharts/apexcharts.min.js' %}"></script>
   <script src="{% static 'admin/assets/libs/flatpickr/flatpickr.min.js' %}"></script>

@@ -1,0 +1,20 @@
+{% extends 'admin_panel/index.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Add Category</h1>
+
+<form method="post" action="{% url 'register' %}">
+
+  {% csrf_token %}
+
+  <label for="id_name">Name:</label><br>
+  <input type="text" id="id_name" name="name" maxlength="150" required><br><br>
+
+  <label for="id_description">Description:</label><br>
+  <textarea id="id_description" name="description" rows="4" required></textarea><br><br>
+
+  <button type="submit">Register</button>
+  <a href ="{% url 'tour' %}"><br><br> Add tour</a>
+</form>
+{% endblock content %}
