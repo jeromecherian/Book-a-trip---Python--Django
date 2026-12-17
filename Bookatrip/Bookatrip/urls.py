@@ -30,7 +30,7 @@ urlpatterns = [
     path('profile/',views.profile,name='profile'),
     path('admin_home/',views.admin_home,name='admin_home'),
     path('categorytour/',views.categorytour,name='categorytour'),
-    path('register/',views.register,name='register'),
+    path('category_register/',views.category_register,name='category_register'),
     path('register_a/',views.register_a,name='register_a'),
     path('tour/',views.tour,name='tour'),
 ]

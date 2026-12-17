@@ -84,13 +84,14 @@ def categorytour(request):
     return render(request,'admin_panel/category_tour.html')
 
 
-def register(request):
+def category_register(request):
     if request.method=="POST":
         obj = TourCategory()
         obj.name =request.POST["name"]
         obj.description=request.POST["description"]
         obj.save()
-        return redirect("categorytour")
+        return render ("categorytour")
+    return render(request,'register.html')
 
 def tour(request):
     return render(request,'admin_panel/tour.html')
