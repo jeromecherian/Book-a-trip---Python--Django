@@ -18,7 +18,7 @@ class TourCategory(models.Model):
 
 class Tour(models.Model):
     
-    category = models.ForeignKey(TourCategory,on_delete=models.PROTECT,related_name='tours')
+    category = models.ForeignKey(TourCategory,on_delete=models.CASCADE,related_name='tours')
 
     name = models.CharField(max_length=200)
     description = models.TextField()

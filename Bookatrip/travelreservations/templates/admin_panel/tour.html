@@ -2,37 +2,200 @@
 {% load static %}
 
 {% block content %}
-<h1>Add Tour</h1>
+<style>
+  .form-container {
+    max-width: 950px;
+    margin: 30px ;
+    padding: 80px 65px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
 
-<form method="post" action="{% url 'register_a' %}">
-  {% csrf_token %}
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+  }
 
-  <label for="id_category">Category:</label><br>
-  <select id="id_category" name="category" required>
-    <option value="">Select Category</option>
-    {% for cat in categories %}
-      <option value="{{ cat.id }}">{{ cat.name }}</option>
-    {% endfor %}
-  </select><br><br>
+  .form-header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #1f2937;
+  }
 
-  <label for="id_name">Name:</label><br>
-  <input type="text" id="id_name" name="name" maxlength="200" required><br><br>
+  .btn-list-link {
+    text-decoration: none;
+    background-color: #f3f4f6;
+    color: #374151;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #d1d5db;
+    transition: all 0.2s ease;
+  }
 
-  <label for="id_description">Description:</label><br>
-  <textarea id="id_description" name="description" rows="3" required></textarea><br><br>
+  .btn-list-link:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+  }
 
-  <label for="id_place">Place:</label><br>
-  <input type="text" id="id_place" name="place" maxlength="200" required><br><br>
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
 
-  <label for="id_date">Date:</label><br>
-  <input type="date" id="id_date" name="date" required><br><br>
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
 
-  <label for="id_price">Price:</label><br>
-  <input type="number" id="id_price" name="price" step="0.01" min="0" required><br><br>
+  .form-group.full-width {
+    grid-column: span 2;
+  }
 
-  <label for="id_available_seats">Available seats:</label><br>
-  <input type="number" id="id_available_seats" name="available_seats" min="0" value="0" required><br><br>
+  .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+  }
 
-  <button type="submit">Save</button>
-</form>
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #111827;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+  }
+
+  .form-actions {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .btn-save {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 11px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-save:hover {
+    background-color: #1d4ed8;
+  }
+
+  /* Stack fields on small mobile screens */
+  @media (max-width: 600px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    .form-group.full-width {
+      grid-column: span 1;
+    }
+  }
+</style>
+
+<div class="form-container">
+  <div class="form-header">
+    <h1>Add Tour</h1>
+    <!-- Replace 'tour_list' with your actual URL name for the tour list page -->
+    
+    <a href="{% url 'tour_list' %}" class="btn-list-link">View Tour List &rarr;</a>
+  </div>
+  
+  <form method="post" action="{% url 'register_a' %}">
+    {% csrf_token %}
+
+    <!-- Row 1: Category & Name -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id_category">Category:</label>
+        <select id="id_category" name="category" required>
+          <option value="" disabled selected>Select Category</option>
+          {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="id_name">Name:</label>
+        <input type="text" id="id_name" name="name" maxlength="200" required>
+      </div>
+    </div>
+
+    <!-- Row 2: Place & Date -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id_place">Place:</label>
+        <input type="text" id="id_place" name="place" maxlength="200" required>
+      </div>
+
+      <div class="form-group">
+        <label for="id_date">Date:</label>
+        <input type="date" id="id_date" name="date" required>
+      </div>
+    </div>
+
+    <!-- Row 3: Price & Available Seats -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id_price">Price:</label>
+        <input type="number" id="id_price" name="price" step="0.01" min="0" required>
+      </div>
+
+      <div class="form-group">
+        <label for="id_available_seats">Available seats:</label>
+        <input type="number" id="id_available_seats" name="available_seats" min="0" value="0" required>
+      </div>
+    </div>
+
+    <!-- Row 4: Description (Full Width) -->
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label for="id_description">Description:</label>
+        <textarea id="id_description" name="description" rows="4" required></textarea>
+      </div>
+    </div>
+       
+     
+    <div class="form-actions">
+      
+      <button type="submit" class="btn-save">Save Tour</button>
+    </div>
+  </form>
+</div>
 {% endblock content %}

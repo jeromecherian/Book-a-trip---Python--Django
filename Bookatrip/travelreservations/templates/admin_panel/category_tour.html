@@ -2,19 +2,183 @@
 {% load static %}
 
 {% block content %}
-<h1>Add Category</h1>
+<style>
+  .category-form-wrapper {
+    max-width: 960px;
+    margin: 24px ;
+    padding: 0 16px;
+  }
 
-<form method="post" action="{% url 'category_register' %}">
+  .category-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 36px 40px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+  }
 
-  {% csrf_token %}
+  .category-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eef0f3;
+  }
 
-  <label for="id_name">Name:</label><br>
-  <input type="text" id="id_name" name="name" maxlength="150" required><br><br>
+  .category-title {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.02em;
+  }
 
-  <label for="id_description">Description:</label><br>
-  <textarea id="id_description" name="description" rows="4" required></textarea><br><br>
+  .category-actions-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
-  <button type="submit">Register</button>
-  <a href ="{% url 'tour' %}"><br><br> Add tour</a>
-</form>
+  .btn-outline-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-outline-soft:hover {
+    background: #e5e7eb;
+    color: #111827;
+  }
+
+  .category-field {
+    margin-bottom: 20px;
+  }
+
+  .category-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  .category-input,
+  .category-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: #111827;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+  }
+
+  .category-input:focus,
+  .category-textarea:focus {
+    border-color: #6b7280;
+    box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.14);
+  }
+
+  .category-textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  .category-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  .btn-register {
+    padding: 11px 22px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #111827;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+  }
+
+  .btn-register:hover {
+    background: #1f2937;
+  }
+
+  .btn-register:active {
+    transform: translateY(1px);
+  }
+
+  @media (max-width: 640px) {
+    .category-card {
+      padding: 24px 20px;
+    }
+
+    .category-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<div class="category-form-wrapper">
+  <div class="category-card">
+    <div class="category-header">
+      <h1 class="category-title">Add Category</h1>
+       <a href="{% url 'home' %}" class="btn btn-home"> &larr; Home </a>
+      {% comment %} Optional secondary link matching the top-right button in the reference:
+      <div class="category-actions-top">
+        
+        <a href="{% url 'category_list' %}" class="btn-outline-soft">View Category List &rarr;</a>
+      </div>
+      {% endcomment %}
+    </div>
+
+    <form method="post" action="{% url 'category_register' %}">
+      {% csrf_token %}
+
+      <div class="category-field">
+        <label class="category-label" for="id_name">Name:</label>
+        <input
+          type="text"
+          id="id_name"
+          name="name"
+          class="category-input"
+          maxlength="150"
+          required
+        >
+      </div>
+
+      <div class="category-field">
+        <label class="category-label" for="id_description">Description:</label>
+        <textarea
+          id="id_description"
+          name="description"
+          class="category-textarea"
+          rows="4"
+          required
+        ></textarea>
+      </div>
+
+      <div class="category-footer">
+        <button type="submit" class="btn btn-success">Register</button>
+      </div>
+    </form>
+  </div>
+</div>
 {% endblock content %}

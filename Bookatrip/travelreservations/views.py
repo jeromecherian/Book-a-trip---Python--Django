@@ -90,11 +90,9 @@ def category_register(request):
         obj.name =request.POST["name"]
         obj.description=request.POST["description"]
         obj.save()
-        return render ("categorytour")
+        return redirect ("categorytour")
     return render(request,'register.html')
 
-def tour(request):
-    return render(request,'admin_panel/tour.html')
 
 def register_a(request):
     if request.method=="POST":
@@ -105,7 +103,26 @@ def register_a(request):
         obj.date=request.POST["date"]
         obj.price =request.POST["price"]
         obj.available_seats=request.POST["available_seats"]
+        obj.category=TourCategory.objects.get(id=request.POST.get("category"))
         obj.save()
-        return redirect("tour")
+        return redirect("register_a")
+    categories=TourCategory.objects.all()
+    return render(request,'admin_panel/tour.html',{'categories':categories})
 
-  
+
+def tour_list(request):
+    tr= Tour.objects.all()
+    return render(request,'admin_panel/tour_list.html',{"tour":tr})
+
+    
+def touredit(request,id):
+    pass
+
+def tourdelete(request,id):
+    tr = Tour.objects.get(id=id)
+    tr.delete()
+    return redirect("tour_list")
+
+def tourlist(request):
+    return render(request,"user/tourlist.html")
+    

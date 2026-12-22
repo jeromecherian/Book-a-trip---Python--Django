@@ -32,5 +32,8 @@ urlpatterns = [
     path('categorytour/',views.categorytour,name='categorytour'),
     path('category_register/',views.category_register,name='category_register'),
     path('register_a/',views.register_a,name='register_a'),
-    path('tour/',views.tour,name='tour'),
+    path('tour_list/',views.tour_list,name='tour_list'),
+    path('touredit/',views.touredit,name='touredit'),
+    path('tourdelete/<int:id>/',views.tourdelete,name='tourdelete'),
+    path('tourlist/',views.tourlist,name='tourlist'),
 ]
